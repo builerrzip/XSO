@@ -1,0 +1,193 @@
+# Dibuat oleh Apk Builder. Jangan ubah nama file, aplikasi memanggil workflow ini lewat API.
+#
+# Multi worker:
+#   - Setiap run memakai runner sendiri, jadi banyak build berjalan paralel.
+#   - Input job_id boleh berisi banyak id dipisah koma ("b1abc,b2def,b3ghi").
+#     Tiap id dibuild di worker terpisah (matrix, maksimal 20 berjalan bersamaan).
+#   - Slot cadangan = file workflow lain (apkb-001-v2.yml dan seterusnya), bisa di repo lain.
+name: "APKB v1 slot 000"
+run-name: "apkb ${{ inputs.job_id }} slot 000 v1"
+
+on:
+  workflow_dispatch:
+    inputs:
+      job_id:
+        description: "Job id. Beberapa id dipisah koma dibuild paralel, satu worker per id"
+        required: true
+        type: string
+      type:
+        description: "html, web, flutter atau native"
+        required: false
+        default: "html"
+        type: string
+      mode:
+        description: "release atau debug"
+        required: false
+        default: "release"
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  CI: "true"
+  FLUTTER_SUPPRESS_ANALYTICS: "true"
+
+jobs:
+  plan:
+    name: Plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      count: ${{ steps.m.outputs.count }}
+    steps:
+      - name: Plan workers
+        id: m
+        env:
+          IDS: ${{ inputs.job_id }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys
+          ids = []
+          for raw in os.environ["IDS"].split(","):
+              i = raw.strip()
+              if not i or i in ids:
+                  continue
+              if not re.fullmatch(r"[a-z0-9-]{4,64}", i):
+                  print("::error::job id tidak valid: " + i[:70])
+                  sys.exit(1)
+              ids.append(i)
+          if not ids:
+              print("::error::job id kosong")
+              sys.exit(1)
+          if len(ids) > 50:
+              print("::error::maksimal 50 job dalam satu run")
+              sys.exit(1)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("matrix=" + json.dumps({"job": ids}, separators=(",", ":")) + "\n")
+              f.write("count=%d\n" % len(ids))
+          print("worker: %d" % len(ids))
+          PY
+
+  build:
+    name: Build ${{ matrix.job }}
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      JOB_ID: ${{ matrix.job }}
+      APKB_VER: "v1"
+      APKB_SLOT: "000"
+      APKB_GRADLE: "8.9"
+      APKB_AGP: "8.5.2"
+    steps:
+      - name: Checkout builder
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Checkout job data
+        uses: actions/checkout@v4
+        with:
+          ref: apkb-jobs
+          path: .jobs
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Read job
+        id: cfg
+        run: bash .apkb/build.sh prepare
+
+      - name: Fetch source
+        run: bash .apkb/build.sh fetch
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Flutter
+        if: steps.cfg.outputs.flutter == 'true'
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+          cache: true
+
+      - name: Setup Gradle
+        if: steps.cfg.outputs.gradle == 'true'
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Android SDK
+        run: bash .apkb/build.sh sdk
+
+      - name: Build APK
+        run: bash .apkb/build.sh build
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-${{ matrix.job }}
+          path: out/
+          retention-days: 7
+          if-no-files-found: error
+
+  release:
+    name: Release ${{ matrix.job }}
+    needs: [plan, build]
+    # tetap jalan kalau sebagian worker gagal, supaya worker yang sukses tetap dirilis
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    permissions:
+      contents: write
+      actions: read
+    env:
+      JOB_ID: ${{ matrix.job }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout builder
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Find APK
+        id: art
+        run: |
+          names="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq '.artifacts[].name')"
+          if grep -qx "apk-$JOB_ID" <<< "$names"; then
+            echo "have=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "have=false" >> "$GITHUB_OUTPUT"
+            echo "Tidak ada APK untuk $JOB_ID, build gagal atau dilewati"
+          fi
+
+      - name: Download APK
+        if: steps.art.outputs.have == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: apk-${{ matrix.job }}
+          path: out
+
+      - name: Publish release
+        if: steps.art.outputs.have == 'true'
+        run: bash .apkb/build.sh publish
+
+      - name: Housekeeping
+        if: steps.art.outputs.have == 'true'
+        continue-on-error: true
+        run: bash .apkb/build.sh clean
