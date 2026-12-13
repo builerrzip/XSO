@@ -1,0 +1,104 @@
+name: APK Builder
+run-name: job ${{ inputs.job }}
+on:
+  workflow_dispatch:
+    inputs:
+      job: {description: Job id, required: true}
+      type: {description: html / flutter / web, required: true}
+      name: {default: App}
+      pkg: {default: com.apkb.app}
+      mode: {default: release}
+      perms: {default: ''}
+      url: {default: ''}
+      wm: {default: '0'}
+      icon: {default: '0'}
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      JOB: ${{ inputs.job }}
+      TYPE: ${{ inputs.type }}
+      NAME: ${{ inputs.name }}
+      PKG: ${{ inputs.pkg }}
+      MODE: ${{ inputs.mode }}
+      PERMS: ${{ inputs.perms }}
+      URL: ${{ inputs.url }}
+      WM: ${{ inputs.wm }}
+      ICON: ${{ inputs.icon }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '20'}
+      - uses: gradle/actions/setup-gradle@v4
+        if: inputs.type != 'flutter'
+        with: {gradle-version: '8.7'}
+      - uses: subosito/flutter-action@v2
+        if: inputs.type == 'flutter'
+        with: {channel: stable, cache: true}
+      - name: Build
+        run: |
+          set -eo pipefail
+          mkdir -p w out; D=jobs/$JOB; W=$GITHUB_WORKSPACE
+          FN=$(echo "$NAME" | tr -cd 'a-zA-Z0-9_-'); FN=${FN:-app}
+          PKG=$(echo "$PKG" | tr -cd 'a-zA-Z0-9._')
+          [ -f $D/in.zip ] && unzip -q -o $D/in.zip -d w || true
+          [ -f $D/in.html ] && cp $D/in.html w/index.html || true
+          sign(){ BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+            keytool -genkeypair -keystore $W/k.jks -storepass android -keypass android -alias a -dname CN=APKB -keyalg RSA -keysize 2048 -validity 10000 >/dev/null 2>&1 || true
+            $BT/zipalign -f 4 "$1" $W/al.apk
+            $BT/apksigner sign --ks $W/k.jks --ks-pass pass:android --out "$2" $W/al.apk; }
+          if [ "$TYPE" = flutter ]; then
+            PS=$(find w -name pubspec.yaml | awk '{print length, $0}' | sort -n | head -1 | cut -d' ' -f2-)
+            [ -n "$PS" ] || { echo "pubspec.yaml tidak ditemukan di ZIP"; exit 1; }
+            cd "$(dirname "$PS")"
+            [ -d android ] || flutter create --platforms=android --project-name "$(grep -m1 '^name:' pubspec.yaml | awk '{print $2}' | tr -cd 'a-z0-9_')" .
+            flutter pub get
+            flutter build apk --$MODE
+            cp build/app/outputs/flutter-apk/app-$MODE.apk "$W/out/$FN.apk"
+          elif G=$(find w -name gradlew | awk '{print length, $0}' | sort -n | head -1 | cut -d' ' -f2-) && [ -n "$G" ]; then
+            cd "$(dirname "$G")"; chmod +x gradlew
+            if [ "$MODE" = debug ]; then T=assembleDebug; else T=assembleRelease; fi
+            ./gradlew $T --no-daemon
+            sign "$(find . -name '*.apk' -path '*outputs*' | head -1)" "$W/out/$FN.apk"
+          else
+            npm i -g cordova@12 >/dev/null
+            cordova create app "$PKG" "$NAME"; cd app; rm -rf www/*
+            if [ "$TYPE" = web ]; then
+              if [ "$WM" = 1 ]; then MSG="BUILD WITH HTML TO APK"; DL=2500; else MSG=""; DL=0; fi
+              URL=${URL//\"/}; URL=${URL//&/&amp;}
+              printf '<!doctype html><meta name=viewport content="width=device-width"><body data-u="%s" onload="setTimeout(function(){location.replace(document.body.dataset.u)},%s)" style="margin:0;background:#07080d;color:#fff;font:700 14px sans-serif;display:grid;place-items:center;height:100vh">%s' "$URL" "$DL" "$MSG" > www/index.html
+            else
+              I=$(find "$W/w" -name index.html | awk '{print length, $0}' | sort -n | head -1 | cut -d' ' -f2-)
+              cp -r "$(dirname "$I")"/. www/
+              if [ "$WM" = 1 ]; then find www -name '*.html' -exec sed -i 's|</body>|<div style="position:fixed;right:8px;bottom:8px;z-index:2147483647;padding:4px 8px;border-radius:8px;background:rgba(0,0,0,.72);color:#fff;font:700 10px sans-serif;pointer-events:none">BUILD WITH HTML TO APK</div></body>|I' {} +; fi
+            fi
+            [ "$ICON" = 1 ] && cp "$W/$D/icon.png" icon.png || true
+            python3 - <<'PY'
+          import os
+          x=open('config.xml').read()
+          perm=''.join('<uses-permission android:name="%s"/>'%(q if '.' in q else 'android.permission.'+q) for q in os.environ['PERMS'].split(',') if q.strip())
+          add='<access origin="*"/><allow-navigation href="*"/><allow-intent href="*"/>'+('<icon src="icon.png"/>' if os.environ['ICON']=='1' else '')
+          add+='<platform name="android"><config-file target="AndroidManifest.xml" parent="/manifest">'+perm+'</config-file></platform>'
+          x=x.replace('<widget ','<widget xmlns:android="http://schemas.android.com/apk/res/android" ',1).replace('</widget>',add+'</widget>')
+          open('config.xml','w').write(x)
+          PY
+            cordova platform add android@13.0.0 >/dev/null
+            cordova build android --$MODE
+            sign "$(find platforms/android/app/build/outputs/apk -name '*.apk' | head -1)" "$W/out/$FN.apk"
+          fi
+      - name: Release
+        run: |
+          ls out/*.apk
+          gh release create "job-$JOB" out/*.apk --title "$NAME" --notes "APK Builder job $JOB"
+      - name: Cleanup
+        if: always()
+        run: |
+          git config user.name "apk-builder"; git config user.email "apk-builder@users.noreply.github.com"
+          git rm -rq --ignore-unmatch "jobs/$JOB" && git commit -qm "cleanup job $JOB" && git push || true
+          
