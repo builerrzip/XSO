@@ -1,4 +1,0 @@
-<resources>
-    <bool name="apkb_wm">@@WM@@</bool>
-    <bool name="apkb_fullscreen">@@FULL@@</bool>
-</resources>

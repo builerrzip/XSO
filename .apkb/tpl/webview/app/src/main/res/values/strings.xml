@@ -1,5 +1,0 @@
-<resources>
-    <string name="app_name">@@APP_NAME@@</string>
-    <string name="apkb_start_url" translatable="false">@@START_URL@@</string>
-    <string name="apkb_wm_text" translatable="false">@@WM_TEXT@@</string>
-</resources>
