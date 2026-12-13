@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pustaka Kode — Kompendium Rekayasa Perangkat Lunak</title>
+<meta name="theme-color" content="#24332f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EAE5DE;--cloth:#24332f;--cloth2:#2d3e39;--paper:#FAF7F0;--ink:#2a2520;--mute:#6f6558;--rule:#d8cdb4;--accent:#8c2f2f;--code:#f1eadb;--wood:#5a3a22;--wood2:#7a5230;
+--hd:'Space Grotesk',system-ui,sans-serif;--sf:'Newsreader',Georgia,serif;--ui:'Plus Jakarta Sans',system-ui,sans-serif;--mo:'JetBrains Mono',ui-monospace,monospace}
+:root[data-t=dark]{--bg:#12140f;--cloth:#12140f;--cloth2:#191c16;--paper:#1f1c17;--ink:#e8e0cf;--mute:#a69b88;--rule:#3a3429;--code:#15130f;--accent:#d0675a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--ui);color:var(--ink);background-color:var(--bg);background-image:radial-gradient(rgba(120,110,95,.22) 1px,transparent 1.3px);background-size:22px 22px;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #e0b252;outline-offset:2px}
+.top{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:14px 20px;background:var(--paper);border-bottom:3px solid var(--ink);color:var(--ink)}
+.brand{display:flex;gap:12px;align-items:center;min-width:0}
+.lg{flex:none;width:48px;height:48px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:italic 700 1.3rem var(--sf)}
+.top h1{font:700 1.15rem/1.1 var(--hd);margin:0;text-transform:uppercase;letter-spacing:-.02em}
+.top small{display:block;font:400 .66rem/1.5 var(--mo);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:3px}
+.hb{display:flex;gap:8px;flex:none}
+.ib{display:inline-flex;align-items:center;gap:8px;background:var(--paper);border:2px solid var(--mute);color:var(--ink);padding:9px 12px;font:600 .88rem/1.2 var(--hd);border-radius:0}
+#shelf{padding:26px 20px 40px;max-width:980px;margin:auto}
+.eb{font:600 .8rem/1.9 var(--mo);letter-spacing:.2em;text-transform:uppercase;color:#c9402b;display:flex;gap:14px;flex-wrap:wrap;margin:0}
+.hh{font:700 clamp(2rem,9vw,3.4rem)/1.1 var(--hd);letter-spacing:-.03em;margin:6px 0 18px}
+.hh em{font:italic 400 1.05em var(--sf);color:#c9402b;letter-spacing:0}
+.sb{position:relative;max-width:420px;margin:0 0 14px}
+.sb svg{position:absolute;left:14px;top:50%;transform:translateY(-50%)}
+.sb input{width:100%;padding:13px 12px 13px 46px;border:2px solid var(--ink);background:var(--paper);border-radius:0;font:400 .95rem var(--mo)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+#cats{display:inline-flex;flex-wrap:wrap;border:2px solid var(--ink);background:var(--paper);margin:0}
+.chip{background:var(--paper);border:0;color:var(--ink);padding:12px 18px;font:600 .85rem var(--mo);letter-spacing:.05em;text-transform:uppercase;border-radius:0}
+.tools .chip{border:2px solid var(--ink)}
+.chip.on{background:var(--ink);color:var(--paper)}
+.rl{border:0;border-top:4px solid var(--ink);margin:26px 0 24px}
+.cl{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;font:400 .82rem/1.6 var(--mo);letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:0 0 18px}
+.cl span:first-child{display:flex;gap:10px;align-items:flex-start}
+.cl span:last-child{text-align:right;flex:none}
+.ft{border-top:1px solid var(--rule);padding-top:16px;font:400 .78rem/1.7 var(--mo);letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.ft p{margin:0 0 6px}
+.top{flex-wrap:wrap}.hb{margin-left:auto}.in .top small{display:none}.in .lg{width:40px;height:40px}@media(max-width:480px){.ib{padding:8px 9px;font-size:.8rem}.top{padding:12px 14px}}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 10px;padding:14px 10px 22px;border-bottom:12px solid var(--wood);background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.12) 14px,transparent 40px);box-shadow:0 12px 0 var(--wood2),0 18px 20px rgba(0,0,0,.4);margin-bottom:30px}
+.bk{position:relative;aspect-ratio:3/4.5;border:0;border-radius:1px 3px 3px 1px;padding:0;color:#f6efe0;text-align:left;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.5),0 8px 16px rgba(0,0,0,.28)}
+.bk .pe{position:absolute;z-index:4;right:0;top:2.5%;bottom:2.5%;width:6%;background:repeating-linear-gradient(0deg,#efe8d4 0 1px,#cdc2a2 1px 2px);box-shadow:inset 3px 0 4px rgba(0,0,0,.25)}
+.bk .pb{position:absolute;z-index:4;left:12%;right:0;bottom:0;height:3%;background:repeating-linear-gradient(90deg,#efe8d4 0 1px,#cdc2a2 1px 2px);box-shadow:inset 0 3px 4px rgba(0,0,0,.25)}
+.bk svg{position:absolute;inset:0;width:100%;height:100%}
+.bk:before{content:"";position:absolute;left:0;top:0;bottom:0;width:11%;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(255,255,255,.12) 45%,rgba(0,0,0,.25));z-index:2}
+.bk .t{position:absolute;z-index:3;left:19%;right:11%;top:11%;text-align:center;color:#e3c46e;font:700 clamp(.58rem,2.4vw,.92rem)/1.2 var(--hd);text-shadow:0 -1px 0 rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.14)}
+.bk .m{position:absolute;z-index:3;left:23%;right:14%;bottom:8%;text-align:center;background:#f1ead8;color:#3a342b;padding:2px 0;font:400 clamp(.45rem,1.7vw,.62rem) var(--mo);box-shadow:0 1px 1px rgba(0,0,0,.4)}
+.bk .r{position:absolute;z-index:3;right:10%;top:-2px;width:9%;height:22%;background:#e0b252;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+.empty{grid-column:1/-1;color:var(--ink);text-align:center;padding:30px;font:italic 1rem var(--sf)}
+#reader{display:none;padding:0 10px 30px;max-width:1100px;margin:auto}
+.rd{display:grid;grid-template-columns:210px 1fr;gap:20px}
+.side{color:var(--ink);display:flex;flex-direction:column;gap:6px}
+.side h3{font:700 .95rem var(--hd);margin:4px 0}
+.side button{text-align:left;background:transparent;border:1px solid var(--mute);color:var(--ink);padding:9px 10px;border-radius:3px;font-size:.82rem}
+.side button.on{background:var(--ink);color:var(--paper)}
+.sheet{position:relative;background:var(--paper);padding:34px 28px 26px 44px;box-shadow:1px 1px 0 #efe7d3,2px 2px 0 #cfc4a8,3px 3px 0 #efe7d3,4px 4px 0 #cfc4a8,5px 5px 0 #efe7d3,6px 6px 0 #b8ac8c,7px 7px 0 #efe7d3,8px 8px 0 #cfc4a8,9px 9px 0 #efe7d3,10px 10px 0 #a99c7c,14px 18px 26px rgba(0,0,0,.45);border-radius:2px 4px 4px 2px;min-width:0}
+:root[data-t=dark] .sheet{box-shadow:1px 1px 0 #2a261f,2px 2px 0 #14120e,3px 3px 0 #2a261f,4px 4px 0 #14120e,10px 14px 24px rgba(0,0,0,.6)}
+.sheet:before{content:"";position:absolute;left:0;top:0;bottom:0;width:30px;background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(0,0,0,.05) 55%,transparent)}
+.sheet:after{content:"";position:absolute;left:30px;top:0;bottom:0;width:1px;background:var(--rule)}
+.rib{position:absolute;top:-6px;right:26px;width:20px;height:70px;background:#6d6458;border:0;padding:0;clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%)}
+.rib.on{background:var(--accent)}
+.meta{font:400 .74rem var(--mo);color:var(--mute);margin:0 36px 6px 0}
+h2{font:700 clamp(1.5rem,5vw,2.2rem)/1.1 var(--hd);margin:4px 0 14px}
+figure{margin:0 0 14px}
+figure svg{width:100%;height:auto;max-height:230px;display:block;border:1px solid var(--rule)}
+figcaption{font:italic .88rem var(--sf);color:var(--mute);margin-top:5px}
+.nar{font:400 1.1rem/1.65 var(--sf);max-width:68ch;margin:0 0 12px}
+.note{border-left:3px solid var(--accent);padding:6px 12px;margin:0 0 16px;font:italic 1rem/1.5 var(--sf);color:var(--mute);max-width:68ch}
+.lab{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:6px;font:600 .8rem var(--ui)}
+.lab div{display:flex;gap:6px}
+.lab button{background:var(--ink);color:var(--paper);border:0;padding:7px 12px;border-radius:2px;font-size:.78rem}
+.lab button.g{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+textarea{width:100%;min-height:170px;resize:vertical;background:var(--code);border:1px solid var(--rule);padding:12px;font:400 .82rem/1.55 var(--mo);tab-size:2;white-space:pre;overflow:auto}
+.out{margin-top:8px}
+.out pre{margin:0;background:#14160f;color:#c9e6b8;padding:12px;font:400 .8rem/1.5 var(--mo);white-space:pre-wrap;border-radius:2px}
+.out iframe{width:100%;height:230px;border:1px solid var(--rule);background:#fff}
+.nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:20px;padding-top:12px;border-top:1px solid var(--rule)}
+.nav button,.nav input{background:transparent;border:1px solid var(--ink);padding:8px 12px;border-radius:2px;font-size:.82rem}
+.nav input{width:78px;text-align:center;font-family:var(--mo)}
+.back{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;opacity:0;pointer-events:none;transition:opacity .5s ease;align-items:center;justify-content:center;z-index:9;padding:14px}.back.on{opacity:1;pointer-events:auto}.back .modal{transform:translateY(16px);transition:transform .55s cubic-bezier(.22,1,.36,1)}.back.on .modal{transform:none}
+.modal{background:var(--paper);color:var(--ink);max-width:560px;width:100%;max-height:86vh;overflow:auto;padding:18px;border-radius:3px}
+.modal h3{font:700 1.2rem var(--hd);margin:0 0 8px}
+.modal input{width:100%;padding:9px;border:1px solid var(--rule);background:var(--code);margin-bottom:8px}
+.modal li{font:400 .95rem/1.4 var(--sf)}
+.toc button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);padding:8px 2px;font:400 .95rem var(--sf)}
+.toc button span{font:400 .75rem var(--mo);color:var(--mute);margin-right:8px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#f3ead6;color:#24332f;padding:8px 14px;border-radius:3px;font-size:.82rem;opacity:0;pointer-events:none;transition:opacity .5s ease;z-index:10}.toast.on{opacity:1}
+@media(max-width:860px){.rd{grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto;align-items:center}.side h3{display:none}.side button{white-space:nowrap}.sheet{padding:28px 16px 20px 34px}}
+button{transition:transform .2s cubic-bezier(.22,1,.36,1),background .35s ease,color .35s ease}
+button:active{transform:translateY(2px) scale(.97)}
+.bk{transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease;animation:up 1s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(var(--i,0)*100ms)}
+.bk:hover{transform:translateY(-5px)}
+.bk:active{transform:translateY(0) scale(.98)}
+.sheet{transition:opacity .5s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+.sheet.fo{opacity:0;transform:translateY(8px)}
+.out>*{animation:fi .8s ease}
+.rib.on{animation:dr .9s cubic-bezier(.22,1,.36,1)}
+#shelf,#reader{animation:fi .9s ease}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@keyframes dr{from{transform:translateY(-22px)}}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><div class="lg">PK</div><div><h1>Pustaka Kode</h1><small>16 jilid bahasa • 2.880 halaman kode</small></div></div>
+ <div class="hb"><button class="ib" id="bHome" style="display:none">Rak buku</button><button class="ib" id="bInst"><svg width="16" height="22" viewBox="0 0 16 22" fill="none" stroke="#c9402b" stroke-width="2"><rect x="2" y="1" width="12" height="20" rx="2"/><path d="M7 17h2"/></svg>Pasang App</button><button class="ib" id="bTh" aria-label="Ganti mode gelap"><svg width="24" height="24" viewBox="0 0 24 24" fill="#6f6558"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></div>
+</header>
+
+<main id="shelf">
+ <p class="eb"><span>Arsip ensiklopedia</span><span>16 jilid × 180 halaman</span></p>
+ <h2 class="hh">KOMPENDIUM <em>Rekayasa</em> Perangkat Lunak.</h2>
+ <div class="sb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6f6558" stroke-width="2"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg><input id="q" type="search" placeholder="Cari bahasa (Rust, Go, ...)" aria-label="Cari bahasa"></div>
+ <div id="cats"></div>
+ <hr class="rl">
+ <p class="cl"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="#c9402b"><path d="M12 2l10 5-10 5L2 7zM2 12l10 5 10-5-2-1-8 4-8-4zM2 16.5l10 5 10-5-2-1-8 4-8-4z"/></svg>Koleksi jilid berjejer (ketuk jilid untuk membuka)</span><span id="cnt">16 buku tersedia</span></p>
+ <div class="grid" id="grid"></div>
+ <div id="cont"></div>
+ <div class="ft"><p>Pustaka Kode Studio • Total 2.880 halaman kode lengkap</p><p>Tipografi: Space Grotesk + Newsreader + JetBrains Mono</p></div>
+</main>
+
+<section id="reader">
+ <div class="rd">
+  <nav class="side" id="side"></nav>
+  <article class="sheet" id="sheet"></article>
+ </div>
+</section>
+
+<div class="back" id="bk1"><div class="modal"><h3 id="tocT">Daftar isi</h3><input id="tq" type="search" placeholder="Cari topik"><div class="toc" id="toc"></div><button class="ib" style="color:var(--ink);border-color:var(--ink);margin-top:10px" data-x>Tutup</button></div></div>
+<div class="back" id="bk2"><div class="modal"><h3>Pasang di layar utama</h3><ol><li>Android (Chrome): buka menu titik tiga, pilih Pasang aplikasi atau Tambahkan ke layar utama.</li><li>iPhone (Safari): ketuk tombol Bagikan, pilih Tambah ke Layar Utama.</li><li>Buka dari ikon baru agar tampil layar penuh tanpa bilah browser.</li></ol><p style="font:italic .9rem var(--sf)">Halaman terakhir dan bookmark tersimpan di perangkat ini.</p><button class="ib" style="color:var(--ink);border-color:var(--ink)" data-x>Tutup</button></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const ST={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const CH=["Dasar: Keluaran dan Variabel","Alur Kontrol: Kondisi dan Perulangan","Fungsi dan Koleksi Data","Peta Data dan Objek","Galat dan Rekursi","Fungsional dan Proyek Mini"];
+const TT=["Mencetak keluaran pertama","Variabel dan nilai","Percabangan kondisi","Perulangan","Fungsi dan pemakaian ulang","Koleksi data","Pasangan kunci dan nilai","Objek dan relasi","Penanganan galat","Rekursi dan pengulangan lanjutan","Transformasi data","Proyek mini terpadu"];
+const TM=["nilai ujian","harga buku","suhu ruangan","jumlah siswa","nama kota","stok gudang","skor game","saldo tabungan","jarak tempuh","daftar tugas","tinggi badan","jam belajar","nomor antrean","diskon toko","poin loyalitas"];
+const NT=["Program paling sederhana hanya mencetak teks. Dari sini Anda belajar menulis, menyimpan, dan menjalankan kode.","Variabel adalah wadah bernama untuk menyimpan nilai. Perhatikan tipenya: teks dan angka diperlakukan berbeda.","Percabangan memilih jalur berdasarkan syarat, sehingga program bisa mengambil keputusan dari data yang masuk.","Perulangan mengerjakan langkah yang sama berkali-kali tanpa menyalin kode. Pastikan selalu ada titik berhenti.","Fungsi membungkus langkah menjadi unit yang bisa dipakai ulang. Beri nama yang menjelaskan tugasnya.","Koleksi menyimpan banyak nilai sekaligus. Gabungkan dengan perulangan untuk menghitung atau menyaring isinya.","Pasangan kunci dan nilai memudahkan pencarian data lewat nama, bukan lewat urutan.","Objek menggabungkan data dan perilaku dalam satu bentuk. Ini dasar program yang besar namun tetap rapi.","Galat pasti terjadi. Menangkapnya dengan benar membuat program gagal dengan sopan, bukan mati mendadak.","Rekursi memecah masalah menjadi versi yang lebih kecil dari dirinya sendiri. Kasus dasar wajib ada agar tidak berputar selamanya.","Transformasi data menyaring dan mengubah koleksi dalam satu alur. Ringkas, tetapi butuh latihan untuk membacanya.","Tahap akhir menyatukan konsep sebelumnya. Bacalah pelan-pelan dan ubah satu bagian per percobaan."];
+const LV=["pemula","pemula","pemula","pemula","menengah","menengah","menengah","menengah","lanjut","lanjut","lanjut","lanjut"];
+const tier=p=>Math.floor((p-1)/30)*2+(((p-1)%30)>=15?1:0),vr=p=>(p-1)%15,ttl=p=>TT[tier(p)]+": "+TM[vr(p)];
+const W=[`<h1>Halo, @s</h1>
+<p>Dokumen HTML pertama saya.</p>`,`<h1>@s</h1>
+<ul>
+  <li>Butir @n</li>
+  <li>Butir @m</li>
+</ul>
+<a href="#">Tautan</a>`,`<style>
+  h1 { color: #a63d1f; font-family: Georgia; }
+  p { color: #444; }
+</style>
+<h1>@s</h1>
+<p>Selektor CSS mewarnai elemen.</p>`,`<style>
+  .baris { display: flex; gap: 8px; }
+  .kotak { padding: 12px; border: 2px solid #a63d1f; }
+</style>
+<div class="baris">
+  <div class="kotak">@s</div>
+  <div class="kotak">@n</div>
+</div>`,`<p id="o"></p>
+<script>
+  const nama = "@s";
+  let angka = @n;
+  document.getElementById("o").textContent = nama + " " + angka;
+<\/script>`,`<button id="b">Kuadratkan @n</button>
+<p id="o"></p>
+<script>
+  const kuadrat = (x) => x * x;
+  b.onclick = () => o.textContent = kuadrat(@n);
+<\/script>`,`<ul id="l"></ul>
+<script>
+  const data = ["@s", "tugas", "ujian"];
+  for (const d of data) {
+    l.innerHTML += "<li>" + d + "</li>";
+  }
+<\/script>`,`<p id="o"></p>
+<script>
+  class Buku {
+    constructor(j) { this.judul = j; }
+    info() { return "Buku: " + this.judul; }
+  }
+  o.textContent = new Buku("@s").info();
+<\/script>`,`<input id="i" placeholder="angka"><button id="b">Cek</button><p id="o"></p>
+<script>
+  b.onclick = () => {
+    try {
+      if (isNaN(i.value)) throw new Error("bukan angka");
+      o.textContent = "oke: " + i.value;
+    } catch (e) { o.textContent = "galat: " + e.message; }
+  };
+<\/script>`,`<div id="o"></div>
+<script>
+  const pohon = { n: "@s", anak: [{ n: "A", anak: [{ n: "B", anak: [] }] }] };
+  const cetak = (x, d = 0) =>
+    "&nbsp;".repeat(d * 4) + x.n + "<br>" + x.anak.map((a) => cetak(a, d + 1)).join("");
+  o.innerHTML = cetak(pohon);
+<\/script>`,`<p id="o">memuat...</p>
+<script>
+  const tunggu = (ms) => new Promise((r) => setTimeout(r, ms));
+  (async () => {
+    await tunggu(@n * 200);
+    o.textContent = "selesai @s";
+  })();
+<\/script>`,`<input id="i" placeholder="tugas baru"><button id="t">Tambah</button><ul id="l"></ul>
+<script>
+  const daftar = [];
+  t.onclick = () => {
+    if (!i.value) return;
+    daftar.push(i.value); i.value = "";
+    l.innerHTML = daftar.map((d) => "<li>" + d + "</li>").join("");
+  };
+<\/script>`];
+const TWH=`<script src="https://cdn.tailwindcss.com/3.4.17"><\/script>
+`;
+const TW=[`<p class="p-4 text-lg">Halo, @s</p>`,`<h1 class="text-2xl font-bold text-red-800">@s</h1>
+<p class="text-stone-600">Teks dan warna.</p>`,`<div class="p-4 m-4 border-2 border-red-800 bg-amber-50">Padding, margin, border</div>`,`<div class="flex gap-2 p-4">
+  <div class="p-3 bg-amber-200">@s</div>
+  <div class="p-3 bg-amber-300">@n</div>
+</div>`,`<div class="grid grid-cols-3 gap-2 p-4">
+  <div class="p-3 bg-stone-200">1</div>
+  <div class="p-3 bg-stone-300">2</div>
+  <div class="p-3 bg-stone-400">3</div>
+</div>`,`<button class="m-4 px-4 py-2 bg-red-800 text-white hover:bg-red-700 active:scale-95 transition">@s</button>`,`<div class="p-4 text-sm sm:text-base md:text-xl lg:text-2xl">Ubah lebar jendela: @s</div>`,`<div class="m-4 max-w-xs border border-stone-400 bg-white shadow">
+  <div class="h-20 bg-red-800"></div>
+  <div class="p-4"><h2 class="font-bold">@s</h2><p class="text-sm text-stone-600">Kartu produk.</p></div>
+</div>`,`<form class="p-4 space-y-2 max-w-xs">
+  <input class="w-full border p-2 invalid:border-red-600" type="number" min="@n" placeholder="min @n" required>
+  <button class="px-4 py-2 bg-stone-800 text-white">Kirim</button>
+</form>`,`<div class="p-4 bg-white group">
+  <p class="group-hover:text-red-700">Hover induk: @s</p>
+</div>`,`<div class="p-4"><div class="h-3 bg-stone-200"><div class="h-3 bg-red-800 animate-pulse" style="width:calc(@n * 10%)"></div></div></div>`,`<nav class="flex items-center justify-between p-4 bg-stone-900 text-white">
+  <b>@s</b>
+  <div class="flex gap-4 text-sm"><a>Beranda</a><a>Katalog</a><a>Kontak</a></div>
+</nav>
+<main class="p-4 grid sm:grid-cols-2 gap-3">
+  <div class="p-4 bg-amber-100">Kartu A</div><div class="p-4 bg-amber-200">Kartu B</div>
+</main>`];
+const LG={
+py:{h:"",o:"",c:"",i:"",s:[`print("Halo, @s")
+print("Pustaka Kode")`,`nama = "@s"
+umur = @n
+print(nama, umur)`,`n = @n
+if n % 2 == 0:
+    print("genap")
+else:
+    print("ganjil")`,`for i in range(1, @n + 1):
+    print("langkah", i)`,`def kuadrat(x):
+    return x * x
+print(kuadrat(@n))`,`data = [@n, @m, 5]
+total = 0
+for x in data:
+    total += x
+print("total", total)`,`stok = {"@s": @n}
+print(stok["@s"])`,`class Buku:
+    def __init__(self, judul):
+        self.judul = judul
+    def info(self):
+        print("Buku:", self.judul)
+Buku("@s").info()`,`try:
+    print(@n / 0)
+except ZeroDivisionError:
+    print("galat tertangkap")`,`def fakta(n):
+    return 1 if n <= 1 else n * fakta(n - 1)
+print("fakta", fakta(@n))`,`angka = range(1, @n + 1)
+genap = [x * x for x in angka if x % 2 == 0]
+print("kuadrat genap", genap)`]},
+kt:{h:"",o:"fun main() {\n",c:"}",i:"  ",s:[`println("Halo, @s")
+println("Pustaka Kode")`,`val nama = "@s"
+var umur = @n
+println("$nama $umur")`,`val n = @n
+if (n % 2 == 0) println("genap") else println("ganjil")`,`for (i in 1..@n) println("langkah $i")`,`fun kuadrat(x: Int) = x * x¦println("hasil " + kuadrat(@n))`,`val data = listOf(@n, @m, 5)
+println("total " + data.sum())`,`val stok = mapOf("@s" to @n)
+println(stok["@s"])`,`class Buku(val judul: String) {
+  fun info() = println("Buku: $judul")
+}¦Buku("@s").info()`,`try {
+  println(@n / 0)
+} catch (e: ArithmeticException) {
+  println("galat tertangkap")
+}`,`fun fakta(n: Int): Int = if (n <= 1) 1 else n * fakta(n - 1)¦println("fakta " + fakta(@n))`,`val genap = (1..@n).filter { it % 2 == 0 }.map { it * it }
+println("kuadrat genap $genap")`]},
+dt:{h:"",o:"void main() {\n",c:"}",i:"  ",s:[`print('Halo, @s');
+print('Pustaka Kode');`,`var nama = '@s';
+int umur = @n;
+print('$nama $umur');`,`int n = @n;
+if (n % 2 == 0) { print('genap'); } else { print('ganjil'); }`,`for (var i = 1; i <= @n; i++) {
+  print('langkah $i');
+}`,`int kuadrat(int x) => x * x;¦print('hasil ' + kuadrat(@n).toString());`,`var data = [@n, @m, 5];
+int total = 0;
+for (var x in data) { total += x; }
+print('total $total');`,`var stok = {'@s': @n};
+print(stok['@s'].toString());`,`class Buku {
+  String judul;
+  Buku(this.judul);
+  void info() => print('Buku: $judul');
+}¦Buku('@s').info();`,`try {
+  print(@n ~/ 0);
+} catch (e) {
+  print('galat tertangkap');
+}`,`int fakta(int n) => n <= 1 ? 1 : n * fakta(n - 1);¦print('fakta ' + fakta(@n).toString());`,`var genap = [for (var x = 1; x <= @n; x++) if (x % 2 == 0) x * x];
+print('kuadrat genap $genap');`]},
+c:{h:"#include <stdio.h>\n",o:"int main(void) {\n",c:"  return 0;\n}",i:"  ",s:[`printf("Halo, @s\\n");
+printf("Pustaka Kode\\n");`,`const char *nama = "@s";
+int umur = @n;
+printf("%s %d\\n", nama, umur);`,`int n = @n;
+if (n % 2 == 0) printf("genap\\n");
+else printf("ganjil\\n");`,`for (int i = 1; i <= @n; i++) {
+  printf("langkah %d\\n", i);
+}`,`int kuadrat(int x) { return x * x; }¦printf("hasil %d\\n", kuadrat(@n));`,`int data[] = {@n, @m, 5};
+int total = 0;
+for (int i = 0; i < 3; i++) total += data[i];
+printf("total %d\\n", total);`,`struct Item { const char *kunci; int nilai; };¦struct Item stok = {"@s", @n};
+printf("%s=%d\\n", stok.kunci, stok.nilai);`,`typedef struct { const char *judul; } Buku;
+void info(Buku b) { printf("Buku: %s\\n", b.judul); }¦Buku b = {"@s"};
+info(b);`,`int b = 0;
+if (b == 0) printf("galat tertangkap\\n");
+else printf("%d\\n", @n / b);`,`int fakta(int n) { return n <= 1 ? 1 : n * fakta(n - 1); }¦printf("fakta %d\\n", fakta(@n));`,`int genap(int x) { return x % 2 == 0; }¦for (int i = 1; i <= @n; i++)
+  if (genap(i)) printf("%d\\n", i * i);`]},
+cp:{h:"#include <iostream>\n#include <vector>\n#include <map>\n#include <string>\n#include <stdexcept>\nusing namespace std;\n",o:"int main() {\n",c:"}",i:"  ",s:[`cout << "Halo, @s" << endl;
+cout << "Pustaka Kode" << endl;`,`string nama = "@s";
+int umur = @n;
+cout << nama << " " << umur << endl;`,`int n = @n;
+if (n % 2 == 0) cout << "genap" << endl;
+else cout << "ganjil" << endl;`,`for (int i = 1; i <= @n; i++) {
+  cout << "langkah " << i << endl;
+}`,`int kuadrat(int x) { return x * x; }¦cout << kuadrat(@n) << endl;`,`vector<int> data = {@n, @m, 5};
+int total = 0;
+for (int x : data) total += x;
+cout << "total " << total << endl;`,`map<string, int> stok = {{"@s", @n}};
+cout << stok["@s"] << endl;`,`class Buku {
+public:
+  string judul;
+  Buku(string j) : judul(j) {}
+  void info() { cout << "Buku: " << judul << endl; }
+};¦Buku("@s").info();`,`try {
+  throw runtime_error("pembagi nol");
+} catch (const exception& e) {
+  cout << "galat tertangkap" << endl;
+}`,`int fakta(int n) { return n <= 1 ? 1 : n * fakta(n - 1); }¦cout << "fakta " << fakta(@n) << endl;`,`vector<int> hasil;
+for (int i = 1; i <= @n; i++)
+  if (i % 2 == 0) hasil.push_back(i * i);
+for (int x : hasil) cout << x << endl;`]},
+cs:{h:"using System;\nusing System.Linq;\nusing System.Collections.Generic;\n",o:"class Program {\n  static void Main() {\n",c:"  }\n}",i:"    ",s:[`Console.WriteLine("Halo, @s");
+Console.WriteLine("Pustaka Kode");`,`string nama = "@s";
+int umur = @n;
+Console.WriteLine(nama + " " + umur);`,`int n = @n;
+Console.WriteLine(n % 2 == 0 ? "genap" : "ganjil");`,`for (int i = 1; i <= @n; i++) {
+  Console.WriteLine("langkah " + i);
+}`,`int Kuadrat(int x) => x * x;
+Console.WriteLine(Kuadrat(@n));`,`var data = new List<int> { @n, @m, 5 };
+Console.WriteLine("total " + data.Sum());`,`var stok = new Dictionary<string, int> { ["@s"] = @n };
+Console.WriteLine(stok["@s"]);`,`class Buku {
+  public string Judul;
+  public void Info() => Console.WriteLine("Buku: " + Judul);
+}¦new Buku { Judul = "@s" }.Info();`,`try {
+  int b = 0;
+  Console.WriteLine(@n / b);
+} catch (DivideByZeroException) {
+  Console.WriteLine("galat tertangkap");
+}`,`int Fakta(int n) => n <= 1 ? 1 : n * Fakta(n - 1);
+Console.WriteLine("fakta " + Fakta(@n));`,`var hasil = Enumerable.Range(1, @n).Where(x => x % 2 == 0).Select(x => x * x);
+Console.WriteLine("kuadrat genap " + string.Join(",", hasil));`]},
+php:{h:"<?php\n",o:"",c:"",i:"",s:[`echo "Halo, @s\\n";
+echo "Pustaka Kode\\n";`,`$nama = "@s";
+$umur = @n;
+echo "$nama $umur\\n";`,`$n = @n;
+if ($n % 2 == 0) { echo "genap\\n"; } else { echo "ganjil\\n"; }`,`for ($i = 1; $i <= @n; $i++) {
+  echo "langkah $i\\n";
+}`,`function kuadrat(int $x): int { return $x * $x; }
+echo "hasil " . kuadrat(@n) . "\\n";`,`$data = [@n, @m, 5];
+echo "total " . array_sum($data) . "\\n";`,`$stok = ["@s" => @n];
+echo $stok["@s"] . "\\n";`,`class Buku {
+  public function __construct(public string $judul) {}
+  public function info(): void { echo "Buku: {$this->judul}\\n"; }
+}
+(new Buku("@s"))->info();`,`try {
+  echo intdiv(@n, 0);
+} catch (DivisionByZeroError $e) {
+  echo "galat tertangkap\\n";
+}`,`function fakta(int $n): int { return $n <= 1 ? 1 : $n * fakta($n - 1); }
+echo "fakta " . fakta(@n) . "\\n";`,`$hasil = array_map(fn($x) => $x * $x, array_filter(range(1, @n), fn($x) => $x % 2 == 0));
+echo "kuadrat genap " . implode(",", $hasil) . "\\n";`]},
+go:{h:'package main\nimport "fmt"\n',o:"func main() {\n",c:"}",i:"\t",s:[`fmt.Println("Halo, @s")
+fmt.Println("Pustaka Kode")`,`nama := "@s"
+umur := @n
+fmt.Println(nama, umur)`,`n := @n
+if n%2 == 0 {
+	fmt.Println("genap")
+} else {
+	fmt.Println("ganjil")
+}`,`for i := 1; i <= @n; i++ {
+	fmt.Println("langkah", i)
+}`,`func kuadrat(x int) int { return x * x }¦fmt.Println(kuadrat(@n))`,`data := []int{@n, @m, 5}
+total := 0
+for _, x := range data {
+	total += x
+}
+fmt.Println("total", total)`,`stok := map[string]int{"@s": @n}
+fmt.Println(stok["@s"])`,`type Buku struct{ Judul string }
+func (b Buku) Info() { fmt.Println("Buku:", b.Judul) }¦Buku{"@s"}.Info()`,`import "errors"
+func bagi(a, b int) (int, error) {
+	if b == 0 {
+		return 0, errors.New("pembagi nol")
+	}
+	return a / b, nil
+}¦if _, err := bagi(@n, 0); err != nil {
+	fmt.Println("galat tertangkap")
+}`,`func fakta(n int) int {
+	if n <= 1 {
+		return 1
+	}
+	return n * fakta(n-1)
+}¦fmt.Println("fakta", fakta(@n))`,`var hasil []int
+for i := 1; i <= @n; i++ {
+	if i%2 == 0 {
+		hasil = append(hasil, i*i)
+	}
+}
+fmt.Println("kuadrat genap", hasil)`]},
+rs:{h:"",o:"fn main() {\n",c:"}",i:"    ",s:[`println!("Halo, @s");
+println!("Pustaka Kode");`,`let nama = "@s";
+let mut umur = @n;
+umur += 1;
+println!("{} {}", nama, umur);`,`let n = @n;
+if n % 2 == 0 { println!("genap"); } else { println!("ganjil"); }`,`for i in 1..=@n {
+    println!("langkah {}", i);
+}`,`fn kuadrat(x: i32) -> i32 { x * x }¦println!("hasil {}", kuadrat(@n));`,`let data = vec![@n, @m, 5];
+let total: i32 = data.iter().sum();
+println!("total {}", total);`,`use std::collections::HashMap;¦let mut stok = HashMap::new();
+stok.insert("@s", @n);
+println!("{:?}", stok["@s"]);`,`struct Buku { judul: String }
+impl Buku {
+    fn info(&self) { println!("Buku: {}", self.judul); }
+}¦let b = Buku { judul: "@s".to_string() };
+b.info();`,`let a: i32 = @n;
+let b: i32 = 0;
+match a.checked_div(b) {
+    Some(h) => println!("hasil {}", h),
+    None => println!("galat tertangkap"),
+}`,`fn fakta(n: u64) -> u64 { if n <= 1 { 1 } else { n * fakta(n - 1) } }¦println!("fakta {}", fakta(@n));`,`let hasil: Vec<i32> = (1..=@n).filter(|x| x % 2 == 0).map(|x| x * x).collect();
+println!("kuadrat genap {:?}", hasil);`]},
+ts:{h:"",o:"",c:"",i:"",s:[`console.log("Halo, @s");
+console.log("Pustaka Kode");`,`const nama: string = "@s";
+let umur: number = @n;
+console.log(nama, umur);`,`const n: number = @n;
+console.log(n % 2 === 0 ? "genap" : "ganjil");`,`for (let i = 1; i <= @n; i++) {
+  console.log("langkah " + i);
+}`,`function kuadrat(x: number): number {
+  return x * x;
+}
+console.log(kuadrat(@n));`,`const data: number[] = [@n, @m, 5];
+const total = data.reduce((a, b) => a + b, 0);
+console.log("total " + total);`,`const stok: Record<string, number> = { "@s": @n };
+console.log(stok["@s"]);`,`interface Info { info(): void }
+class Buku implements Info {
+  constructor(public judul: string) {}
+  info(): void { console.log("Buku: " + this.judul); }
+}
+new Buku("@s").info();`,`try {
+  throw new Error("pembagi nol");
+} catch (e) {
+  console.log("galat tertangkap");
+}`,`function fakta(n: number): number {
+  return n <= 1 ? 1 : n * fakta(n - 1);
+}
+console.log("fakta " + fakta(@n));`,`const hasil = Array.from({ length: @n }, (_, i) => i + 1)
+  .filter((x) => x % 2 === 0)
+  .map((x) => x * x);
+console.log("kuadrat genap " + hasil.join(","));`]},
+sw:{h:"import Foundation\n",o:"",c:"",i:"",s:[`print("Halo, @s")
+print("Pustaka Kode")`,`let nama = "@s"
+var umur = @n
+umur += 1
+print("\\(nama) \\(umur)")`,`let n = @n
+if n % 2 == 0 { print("genap") } else { print("ganjil") }`,`for i in 1...@n {
+  print("langkah \\(i)")
+}`,`func kuadrat(_ x: Int) -> Int { return x * x }
+print("hasil \\(kuadrat(@n))")`,`let data = [@n, @m, 5]
+print("total \\(data.reduce(0, +))")`,`let stok = ["@s": @n]
+print("jumlah \\(stok["@s"] ?? 0)")`,`struct Buku {
+  let judul: String
+  func info() { print("Buku: \\(judul)") }
+}
+Buku(judul: "@s").info()`,`enum Galat: Error { case bagiNol }
+func bagi(_ a: Int, _ b: Int) throws -> Int {
+  if b == 0 { throw Galat.bagiNol }
+  return a / b
+}
+do { _ = try bagi(@n, 0) } catch { print("galat tertangkap") }`,`func fakta(_ n: Int) -> Int { return n <= 1 ? 1 : n * fakta(n - 1) }
+print("fakta \\(fakta(@n))")`,`let hasil = (1...@n).filter { $0 % 2 == 0 }.map { $0 * $0 }
+print("kuadrat genap \\(hasil)")`]},
+rc:{h:"",o:"",c:"",i:"",s:[`function App() {
+  return <p>Halo, @s</p>;
+}`,`function App() {
+  const nama = "@s";
+  const umur = @n;
+  return <p>{nama} {umur}</p>;
+}`,`function App() {
+  const n = @n;
+  return <p>{n % 2 === 0 ? "genap" : "ganjil"}</p>;
+}`,`function App() {
+  const baris = [];
+  for (let i = 1; i <= @n; i++) baris.push(<li key={i}>langkah {i}</li>);
+  return <ul>{baris}</ul>;
+}`,`function Kuadrat({ x }) {
+  return <p>hasil {x * x}</p>;
+}
+function App() {
+  return <Kuadrat x={@n} />;
+}`,`function App() {
+  const data = [@n, @m, 5];
+  return <p>total {data.reduce((a, b) => a + b, 0)}</p>;
+}`,`function App() {
+  const stok = { "@s": @n };
+  return <p>{stok["@s"]}</p>;
+}`,`import { useState } from "react";
+function App() {
+  const [hit, setHit] = useState(0);
+  return <button onClick={() => setHit(hit + 1)}>klik {hit}</button>;
+}`,`function App() {
+  let pesan = "aman";
+  try { JSON.parse("{rusak"); } catch (e) { pesan = "galat tertangkap"; }
+  return <p>{pesan}</p>;
+}`,`function Pohon({ n }) {
+  return n <= 0 ? null : <ul><li>tingkat {n}<Pohon n={n - 1} /></li></ul>;
+}
+function App() {
+  return <Pohon n={@n} />;
+}`,`import { useState, useMemo } from "react";
+function App() {
+  const [maks, setMaks] = useState(@n);
+  const hasil = useMemo(() => Array.from({ length: maks }, (_, i) => i + 1).filter((x) => x % 2 === 0), [maks]);
+  return <button onClick={() => setMaks(maks + 2)}>genap: {hasil.join(",")}</button>;
+}`]},
+sql:{h:"",o:"",c:"",i:"",s:[`SELECT 'Halo, @s' AS pesan;`,`CREATE TABLE buku (judul TEXT, stok INTEGER);
+INSERT INTO buku VALUES ('@s', @n);
+SELECT * FROM buku;`,`SELECT judul, CASE WHEN stok % 2 = 0 THEN 'genap' ELSE 'ganjil' END AS jenis FROM buku;`,`SELECT judul FROM buku WHERE stok >= @n ORDER BY judul LIMIT 5;`,`CREATE VIEW stok_besar AS SELECT judul FROM buku WHERE stok > @n;
+SELECT * FROM stok_besar;`,`SELECT COUNT(*) AS jumlah, SUM(stok) AS total, AVG(stok) AS rata FROM buku;`,`SELECT kategori, SUM(stok) FROM buku GROUP BY kategori HAVING SUM(stok) > @n;`,`SELECT b.judul, p.nama FROM buku b JOIN penulis p ON p.id = b.penulis_id;`,`BEGIN;
+UPDATE buku SET stok = stok - @n WHERE judul = '@s';
+ROLLBACK;`,`WITH RECURSIVE angka(n) AS (
+  SELECT 1 UNION ALL SELECT n + 1 FROM angka WHERE n < @n
+)
+SELECT n FROM angka;`,`SELECT judul, stok, RANK() OVER (ORDER BY stok DESC) AS peringkat FROM buku WHERE stok > @n;`]},
+nd:{h:"",o:"",c:"",i:"",s:[`console.log("Halo, @s");
+console.log("Pustaka Kode");`,`const nama = "@s";
+let umur = @n;
+console.log(nama, umur);`,`const n = @n;
+console.log(n % 2 === 0 ? "genap" : "ganjil");`,`for (let i = 1; i <= @n; i++) {
+  console.log("langkah " + i);
+}`,`function kuadrat(x) {
+  return x * x;
+}
+console.log(kuadrat(@n));`,`const data = [@n, @m, 5];
+console.log("total " + data.reduce((a, b) => a + b, 0));`,`const stok = new Map([["@s", @n]]);
+console.log(stok.get("@s"));`,`const { EventEmitter } = require("events");
+const e = new EventEmitter();
+e.on("buku", (j) => console.log("Buku: " + j));
+e.emit("buku", "@s");`,`try {
+  JSON.parse("{rusak");
+} catch (err) {
+  console.log("galat tertangkap");
+}`,`const fs = require("fs/promises");
+async function baca() {
+  try { await fs.readFile("tidak-ada.txt"); }
+  catch { console.log("galat tertangkap"); }
+}
+baca();`,`const http = require("http");
+http.createServer((req, res) => res.end("Halo @s")).listen(3000, () => console.log("server di :3000"));`]}
+};
+// [id,judul,kategori,warna,glyph,bahasa,kunci]
+const B=[
+["html","Buku Panduan HTML, CSS & JavaScript","Web/UI","#a63d1f","</>","HTML, CSS, dan JavaScript","web"],
+["py","Buku Panduan Python","Mobile/Data","#234e70","py","Python","py"],
+["kt","Buku Panduan Kotlin","Mobile/Data","#b5651d","kt","Kotlin","kt"],
+["dt","Buku Panduan Dart","Mobile/Data","#0f6b78","dt","Dart","dt"],
+["c","Buku Panduan Bahasa C","System","#44505a","C","C","c"],
+["cp","Buku Panduan C++","System","#1e3f6e","C++","C++","cp"],
+["cs","Buku Panduan C#","System","#4a6b2a","C#","C#","cs"],
+["php","Buku Panduan PHP 8","Web/UI","#7a4a3a","<?","PHP 8","php"],
+["go","Buku Panduan Go (Golang)","System","#2a8a7a","go","Go","go"],
+["rs","Buku Panduan Rust","System","#7a2e1d","rs","Rust","rs"],
+["ts","Buku Panduan TypeScript","Web/UI","#2a5fa8","ts","TypeScript","ts"],
+["sw","Buku Panduan Swift","Mobile/Data","#c4452d","sw","Swift","sw"],
+["rc","Buku Panduan React.js","Web/UI","#1f6f8b","{ }","React.js","rc"],
+["sql","Buku Panduan Database & SQL","Mobile/Data","#6b5a1e","db","SQL","sql"],
+["tw","Buku Panduan Tailwind CSS","Web/UI","#0b7285","tw","Tailwind CSS","tw"],
+["nd","Buku Panduan Node.js","Web/UI","#3b6b35","js","Node.js","nd"]];
+const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
+function art(b,seed,big){
+ const h=hash(b[0]+seed),W=big?400:300,H=big?200:430;let o=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="${W}" height="${H}" fill="${b[3]}"/>`;
+ for(let i=0;i<(big?9:0);i++){const x=(h>>i*2)%W,y=(h>>(i+3))%H,r=14+(h>>i)%(big?50:70);o+=i%2?`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#f6efe0" stroke-opacity=".22" stroke-width="2"/>`:`<rect x="${x}" y="${y}" width="${r}" height="${r*.6}" fill="#000" fill-opacity=".18"/>`}
+ for(let i=0;i<(big?5:0);i++)o+=`<line x1="0" y1="${(i+1)*H/6}" x2="${W}" y2="${(i+1)*H/6+((h>>i)%20-10)}" stroke="#f6efe0" stroke-opacity=".12"/>`;
+ if(!big){const g=b[4].replace(/</g,"&lt;");o+=`<defs><pattern id="wv" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 1h4M1 0v4" stroke="#000" stroke-opacity=".13" stroke-width=".6"/><path d="M0 3h4M3 0v4" stroke="#fff" stroke-opacity=".06" stroke-width=".6"/></pattern><linearGradient id="lt" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset=".35" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient></defs><rect width="300" height="430" fill="url(#wv)"/><rect width="300" height="430" fill="url(#lt)"/><rect x="60" y="28" width="206" height="374" fill="none" stroke="#d9b45a" stroke-opacity=".7"/><text x="165" y="262" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="54" fill="#fff" fill-opacity=".1">${g}</text><text x="165" y="260" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="54" fill="#000" fill-opacity=".25">${g}</text>`}
+ return o+"</svg>"}
+const code=(b,p)=>{const t=tier(p),v=vr(p),n=2+v%7+(t>9?4:0),m=n+3,k=b[6];
+ const f=x=>x.replace(/@s/g,TM[v]).replace(/@n/g,n).replace(/@m/g,m);
+ if(k==="web")return f(W[t]);
+ if(k==="tw")return TWH+f(TW[t]);
+ const L=LG[k],sn=L.s[Math.min(t,10)];let tp="",bd=sn;
+ if(sn.includes("¦"))[tp,bd]=sn.split("¦");
+ bd=bd.split("\n").map(l=>L.i+l).join("\n");
+ return f((L.h+(tp?tp+"\n":"")+L.o+bd+"\n"+L.c).replace(/\n+$/,""))};
+const TIPS=["ubah satu hal per percobaan agar penyebabnya mudah dilacak","beri nama yang menjelaskan isi, bukan singkatan","jalankan setiap perubahan kecil sebelum lanjut"];
+const narr=(p,L)=>NT[tier(p)]+" "+(vr(p)<5?"Contoh dasar: ubah angkanya dan lihat hasilnya.":vr(p)<10?"Variasi: tambahkan satu baris Anda sendiri.":"Latihan mandiri: tulis ulang tanpa melihat contoh.");
+const note=p=>"Catatan penyusun (tingkat "+LV[tier(p)]+"): "+TIPS[p%3]+".";
+let cur=null,pg=1,sw=0;
+const bm=()=>ST.get("pk-bm",{});
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.i);toast.i=setTimeout(()=>t.classList.remove("on"),2400)}
+let cat="Semua";
+function shelf(){
+ const q=$("#q").value.toLowerCase(),L=B.filter(b=>(cat==="Semua"||b[2]===cat)&&(b[1]+b[5]).toLowerCase().includes(q));
+ $("#grid").innerHTML=L.length?L.map((b,i)=>`<button class="bk" style="--i:${i}" data-id="${b[0]}" aria-label="${b[1]}, 180 halaman">${art(b,"c",0)}<span class="t">${b[1]}</span>${(bm()[b[0]]||[]).length?'<i class="r"></i>':""}<i class="pe"></i><i class="pb"></i><span class="m">PK-${String(B.indexOf(b)+1).padStart(2,"0")} / 180 hlm</span></button>`).join(""):'<div class="empty">Tidak ada bahasa yang cocok. Coba kata kunci lain atau pilih Semua.</div>';
+ const l=ST.get("pk-last",null);$("#cont").innerHTML=l?`<div class="tools"><button class="chip on" data-go="${l.id}:${l.p}">Lanjutkan: ${B.find(b=>b[0]===l.id)[1]}, hlm ${l.p}</button></div>`:"";$("#cnt").textContent=L.length+" buku tersedia"}
+function cats(){$("#cats").innerHTML=["Semua","Web/UI","System","Mobile/Data"].map(c=>`<button class="chip ${c===cat?"on":""}" data-cat="${c}">${c}${c==="Semua"?" ("+B.length+")":""}</button>`).join("")}
+function open(id,p){cur=B.find(b=>b[0]===id);$("#shelf").style.display="none";$("#reader").style.display="block";$("#bHome").style.display="";document.body.classList.add("in");show(p||1)}
+function show(p){pg=Math.max(1,Math.min(180,p|0||1));const b=cur,ci=Math.floor((pg-1)/30),t=ttl(pg),on=(bm()[b[0]]||[]).includes(pg);
+ ST.set("pk-last",{id:b[0],p:pg});
+ $("#side").innerHTML=`<h3>${b[1]}</h3>`+CH.map((c,i)=>`<button class="${i===ci?"on":""}" data-pg="${i*30+1}">Bab ${i+1}. ${c}</button>`).join("");
+ const web=b[6]==="web"||b[6]==="tw";
+ $("#sheet").innerHTML=`<button class="rib ${on?"on":""}" id="rib" aria-label="Bookmark halaman" title="Bookmark"></button>
+ <p class="meta">${b[5]} / Bab ${ci+1} / hlm ${pg} dari 180 / tingkat ${LV[tier(pg)]}</p><h2>${t}</h2>
+ 
+ <p class="nar">${narr(pg,b[5])}</p><p class="note">${note(pg)}</p>
+ <div class="lab"><span>Lab kode${web?" dengan pratinjau langsung":""}</span><div><button class="g" id="cp">Salin kode</button><button id="run">Uji kode</button></div></div>
+ <textarea id="ed" spellcheck="false" aria-label="Editor kode">${code(b,pg).replace(/&/g,"&amp;").replace(/</g,"&lt;")}</textarea><div class="out" id="out"></div>
+ <div class="nav"><button id="pv">Sebelumnya</button><span><input id="jp" type="number" min="1" max="180" value="${pg}" aria-label="Lompat ke halaman"></span><button id="toc1">Daftar isi</button><button id="nx">Berikutnya</button></div>`;
+ if(web)run();scrollTo(0,0)}
+function run(){const v=$("#ed").value,o=$("#out");
+ if(cur[6]==="web"||cur[6]==="tw"){o.innerHTML='<iframe sandbox="allow-scripts" title="Pratinjau"></iframe>';o.firstChild.srcdoc=v;return}
+ const ls=[];v.split("\n").forEach(l=>{if(!/print|echo|Console|printf|cout|console|<p>|SELECT/i.test(l))return;const m=l.match(/<p>(.*)<\/p>/)||l.match(/["'`]([^"'`]*)["'`]/);if(m)ls.push(m[1])});
+ o.innerHTML=`<pre>$ jalankan (simulasi terminal)\n${ls.length?ls.join("\n"):"(tidak ada keluaran teks)"}\n[selesai, kode keluar 0]</pre>`}
+const go=n=>{const e=$("#sheet");e.classList.add("fo");setTimeout(()=>{show(n);e.classList.remove("fo")},480)};
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.id)open(t.dataset.id,1);
+ else if(t.dataset.go){const[a,b]=t.dataset.go.split(":");open(a,+b)}
+ else if(t.dataset.cat){cat=t.dataset.cat;cats();shelf()}
+ else if(t.dataset.pg)go(+t.dataset.pg);
+ else if(t.hasAttribute("data-x"))document.querySelectorAll(".back").forEach(x=>x.classList.remove("on"));
+ else if(t.dataset.p)go(+t.dataset.p),document.querySelectorAll(".back").forEach(x=>x.classList.remove("on"));
+ else if(t.id==="pv")go(pg-1);else if(t.id==="nx")go(pg+1);
+ else if(t.id==="run")run();
+ else if(t.id==="cp"){const v=$("#ed").value;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast("Kode disalin"),()=>{$("#ed").select();toast("Pilih dan salin manual")})}
+ else if(t.id==="rib"){const m=bm(),a=m[cur[0]]||[];m[cur[0]]=a.includes(pg)?a.filter(x=>x!==pg):[...a,pg];ST.set("pk-bm",m);toast(a.includes(pg)?"Bookmark dihapus":"Halaman ditandai");show(pg)}
+ else if(t.id==="toc1"){tocR("");$("#tocT").textContent="Daftar isi: "+cur[1];$("#tq").value="";$("#bk1").classList.add("on")}
+ else if(t.id==="bInst")$("#bk2").classList.add("on");
+ else if(t.id==="bHome"){cur=null;document.body.classList.remove("in");$("#reader").style.display="none";$("#shelf").style.display="block";t.style.display="none";shelf()}
+ else if(t.id==="bTh"){const d=document.documentElement.dataset.t==="dark";document.documentElement.dataset.t=d?"":"dark";ST.set("pk-th",!d)}});
+function tocR(q){q=q.toLowerCase();let h="";for(let p=1;p<=180;p++){const t=`Bab ${Math.floor((p-1)/30)+1}: ${ttl(p)}`;if(t.toLowerCase().includes(q))h+=`<button data-p="${p}"><span>${p}</span>${t}</button>`}$("#toc").innerHTML=h||"<p>Topik tidak ditemukan.</p>"}
+$("#tq").oninput=e=>tocR(e.target.value);
+$("#q").oninput=shelf;
+document.addEventListener("change",e=>{if(e.target.id==="jp")go(+e.target.value)});
+document.addEventListener("keydown",e=>{if(!cur||/TEXTAREA|INPUT/.test(e.target.tagName))return;if(e.key==="ArrowRight")go(pg+1);if(e.key==="ArrowLeft")go(pg-1)});
+$("#reader").addEventListener("touchstart",e=>sw=e.touches[0].clientX,{passive:true});
+$("#reader").addEventListener("touchend",e=>{if(/TEXTAREA|IFRAME|INPUT/.test(e.target.tagName))return;const d=e.changedTouches[0].clientX-sw;if(Math.abs(d)>70)go(pg+(d<0?1:-1))},{passive:true});
+if(ST.get("pk-th",false))document.documentElement.dataset.t="dark";
+try{const ic=`data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#24332f"/><rect x="120" y="80" width="272" height="352" fill="#FAF7F0"/><rect x="120" y="80" width="40" height="352" fill="#8c2f2f"/><text x="276" y="290" font-size="120" text-anchor="middle" font-family="monospace" fill="#24332f">{ }</text></svg>')}`;
+ const m=new Blob([JSON.stringify({name:"Pustaka Kode",short_name:"Pustaka",start_url:location.href,display:"standalone",background_color:"#24332f",theme_color:"#24332f",icons:[{src:ic,sizes:"512x512",type:"image/svg+xml",purpose:"any"}]})],{type:"application/manifest+json"});
+ const l=document.createElement("link");l.rel="manifest";l.href=URL.createObjectURL(m);document.head.appendChild(l);
+ const a=document.createElement("link");a.rel="apple-touch-icon";a.href=ic;document.head.appendChild(a)}catch(e){}
+document.addEventListener("click",e=>{if(e.target.classList.contains("back"))e.target.classList.remove("on")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".back").forEach(x=>x.classList.remove("on"))});
+cats();shelf();
+</script>
+</body>
+</html>
